@@ -19,7 +19,10 @@ AMO_TOKEN=
 AMO_PIPELINE_ID=
 AMO_STATUS_ID=
 AMO_TAGS=sayt,Xorazm
+AMO_NAME_PREFIX=Xorazm · 
 ```
+
+Voronka Andijon bilan umumiy (chinamotors1, voronka 8900998). Sdelka nomi "Xorazm · …" bilan boshlanadi va `Xorazm` tegi qo'yiladi — menejerlar filialni shundan ajratadi.
 
 Tokenni qo'yish (serverda root sifatida, ekranda ko'rinmaydi):
 ```bash

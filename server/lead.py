@@ -12,6 +12,8 @@ Sozlamalar serverdagi /etc/jac-xorazm-lead.env faylida (GitHub'ga YOZILMAYDI):
   AMO_PIPELINE_ID  ixtiyoriy: voronka ID (bo'sh bo'lsa — asosiy voronka)
   AMO_STATUS_ID    ixtiyoriy: bosqich ID (bo'sh bo'lsa — birinchi bosqich)
   AMO_TAGS         ixtiyoriy: vergul bilan teglar (standart: "sayt,Xorazm")
+  AMO_NAME_PREFIX  ixtiyoriy: sdelka nomi boshidagi filial belgisi (standart: "Xorazm · ")
+                   Voronka Andijon bilan umumiy — menejerlar filialni nomidan ko'radi.
 
 Har bir ariza avval zaxira fayliga yoziladi (/var/lib/jac-xorazm-lead/leads.jsonl),
 keyin amoCRM'ga yuboriladi — amoCRM ishlamay qolsa ham ariza yo'qolmaydi.
@@ -33,6 +35,7 @@ AMO_TOKEN = os.environ.get("AMO_TOKEN", "").strip()
 AMO_PIPELINE_ID = os.environ.get("AMO_PIPELINE_ID", "").strip()
 AMO_STATUS_ID = os.environ.get("AMO_STATUS_ID", "").strip()
 AMO_TAGS = [t.strip() for t in os.environ.get("AMO_TAGS", "sayt,Xorazm").split(",") if t.strip()]
+AMO_NAME_PREFIX = os.environ.get("AMO_NAME_PREFIX", "Xorazm · ")
 ALLOWED_ORIGINS = {o.strip() for o in os.environ.get(
     "ALLOWED_ORIGINS", "https://jacxorazm.uz,https://www.jacxorazm.uz").split(",") if o.strip()}
 
@@ -99,7 +102,7 @@ def amo(path, payload):
 def send_to_amo(lead):
     """amoCRM'da sdelka + kontakt yaratadi va izohga ariza matnini yozadi."""
     deal = {
-        "name": lead["title"],
+        "name": (AMO_NAME_PREFIX + lead["title"])[:250],
         "_embedded": {
             "tags": [{"name": t} for t in AMO_TAGS],
             "contacts": [{
