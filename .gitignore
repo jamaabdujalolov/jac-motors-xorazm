@@ -1,0 +1,8 @@
+# Tizim fayllari
+.DS_Store
+
+# Ish fayllari (GitHubga yuklanmaydi)
+.claude/
+CLAUDE.md
+variantlar/
+tools/
