@@ -22,12 +22,12 @@ window.SITE_CONFIG = {
   heroSlideMs: 3500,          // telefonda
   heroSlideMsDesktop: 4000,   // kompyuterda (animatsiya uzunroq)
 
-  // ---- Test-drayv arizalarini qabul qilish ----
-  // 1-variant: o'zingizning server/forma xizmatingiz manzili (JSON POST qabul qiladi).
-  //   Masalan: "https://formspree.io/f/xxxxxxx"
-  formEndpoint: "",
+  // ---- Arizalarni qabul qilish ----
+  // Asosiy: serverdagi ariza xizmati (server/lead.py) → amoCRM.
+  //   amoCRM tokeni sayt kodida emas, faqat serverda saqlanadi (server/README.md).
+  formEndpoint: "/api/lead",
 
-  // 2-variant: Telegram bot orqali arizalarni guruh/kanalga yuborish.
+  // Zaxira variant (formEndpoint bo'sh bo'lsagina ishlaydi): Telegram bot.
   //   @BotFather orqali bot yarating, tokenni va chat_id ni shu yerga yozing.
   //   Eslatma: token sahifa kodida ko'rinadi — faqat shu ish uchun alohida bot ishlating.
   telegramBotToken: "",

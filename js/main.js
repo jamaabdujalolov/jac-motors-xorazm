@@ -578,12 +578,32 @@
     ].filter(Boolean).join("\n");
   }
 
+  // Serverdagi ariza xizmati (server/lead.py → amoCRM) kutadigan ko'rinish
+  function leadPayload(d) {
+    return {
+      type: d.part ? "part" : "lead",
+      title: d.part ? `Ehtiyot qism: ${d.part}`.slice(0, 120) : `${d.model || "Ariza"} — sayt`,
+      name: d.name,
+      surname: d.surname,
+      phone: d.phone,
+      text: [
+        d.part ? "Ehtiyot qism so'rovi" : "Ariza (ma'lumot / test-drayv)",
+        d.model ? `Model: ${d.model}` : "",
+        d.part ? `Qism: ${d.part}` : "",
+        d.comment ? `Izoh: ${d.comment}` : "",
+        d.lang && d.lang !== "uz" ? `Til: ${d.lang.toUpperCase()}` : "",
+      ].filter(Boolean).join("\n"),
+      page: d.page, // sahifa nomini xizmatning o'zi izohga qo'shadi
+      lang: d.lang,
+    };
+  }
+
   async function sendLead(data) {
     if (CFG.formEndpoint) {
       const r = await fetch(CFG.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(leadPayload(data)),
       });
       if (!r.ok) throw new Error("HTTP " + r.status);
       return;
